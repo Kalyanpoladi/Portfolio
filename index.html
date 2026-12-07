@@ -1,144 +1,615 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
 <title>Kalyan Reddy Poladi — Snowflake Developer &amp; Data Engineer</title>
-<meta name="description" content="Snowflake Developer and Data Engineer with 3.5 years of hands-on experience in Data Engineering, Data Integration and Data Warehousing. Skilled in Snowflake, dbt, SQL, Informatica, AWS, Data Modelling and API-driven workflow automation.">
+
+<meta name="description" content="Snowflake Developer and Data Engineer with 3.5 years of relevant hands-on experience in Data Engineering, Data Integration and Data Warehousing. Skilled in Snowflake, dbt, SQL, Informatica, AWS, Data Modelling and ETL/ELT pipelines.">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
 <style>
-:root{
-  --bg:#0a0e1a; --bg2:#0d1322; --card:rgba(255,255,255,.03);
-  --card-solid:#111827; --line:rgba(255,255,255,.08);
-  --ink:#e8edf5; --muted:#8b98ad; --accent:#29b5e8; --accent2:#4f8ef7;
-  --grad:linear-gradient(135deg,#29b5e8,#4f8ef7 60%,#8b5cf6);
-  --r:18px;
+:root {
+  --bg: #0a0e1a;
+  --bg2: #0d1322;
+  --card: rgba(255,255,255,.03);
+  --card-solid: #111827;
+  --line: rgba(255,255,255,.08);
+  --ink: #e8edf5;
+  --muted: #8b98ad;
+  --accent: #29b5e8;
+  --accent2: #4f8ef7;
+  --grad: linear-gradient(135deg,#29b5e8,#4f8ef7 60%,#8b5cf6);
+  --r: 18px;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;-webkit-font-smoothing:antialiased}
-::selection{background:rgba(41,181,232,.3)}
-.wrap{max-width:960px;margin:0 auto;padding:0 1.25rem}
 
-/* ---------- HERO ---------- */
-header.hero{position:relative;overflow:hidden;padding:6.5rem 0 4.5rem;
-  background:radial-gradient(ellipse 80% 60% at 70% -10%,rgba(41,181,232,.15),transparent),
-             radial-gradient(ellipse 60% 50% at 10% 20%,rgba(139,92,246,.1),transparent),var(--bg)}
-.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;pointer-events:none;animation:drift 12s ease-in-out infinite alternate}
-.orb1{width:420px;height:420px;background:radial-gradient(circle,#29b5e8,transparent 70%);top:-160px;right:-100px}
-.orb2{width:340px;height:340px;background:radial-gradient(circle,#8b5cf6,transparent 70%);bottom:-140px;left:-120px;animation-delay:-6s}
-@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(40px,30px) scale(1.08)}}
-.hero .wrap{position:relative;z-index:2}
-.badge{display:inline-flex;align-items:center;gap:.5rem;font-size:.82rem;font-weight:600;letter-spacing:.04em;
-  color:#7dd3fc;background:rgba(41,181,232,.08);border:1px solid rgba(41,181,232,.25);
-  border-radius:999px;padding:.4rem 1rem;margin-bottom:1.25rem}
-.badge .dot{width:8px;height:8px;border-radius:50%;background:#34d399;animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(52,211,153,.5)}50%{box-shadow:0 0 0 6px rgba(52,211,153,0)}}
-.hero h1{margin:0 0 .5rem;font-size:clamp(2.4rem,6vw,3.6rem);font-weight:800;letter-spacing:-.02em;
-  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero .role{font-family:'JetBrains Mono',monospace;font-size:1rem;color:var(--accent);margin:.25rem 0 1.25rem}
-.hero p.summary{max-width:68ch;color:var(--muted);font-size:1.08rem}
-.hero .contactline{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.75rem}
-.hero .contactline span{display:inline-flex;align-items:center;gap:.45rem;font-size:.92rem;color:var(--ink);
-  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.55rem 1rem;transition:.25s}
-.hero .contactline span:hover{border-color:rgba(41,181,232,.4);background:rgba(41,181,232,.06)}
-.hero a{color:var(--accent);text-decoration:none}
+* {
+  box-sizing: border-box;
+}
 
-/* ---------- NAV ---------- */
-nav{position:sticky;top:0;z-index:50;background:rgba(10,14,26,.75);backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;gap:1.75rem;overflow-x:auto;padding:.9rem 1.25rem}
-nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.9rem;white-space:nowrap;transition:.2s}
-nav a:hover{color:var(--accent)}
+html {
+  scroll-behavior: smooth;
+}
 
-/* ---------- SECTIONS ---------- */
-main{padding:3rem 0}
-section{background:var(--card);border:1px solid var(--line);border-radius:var(--r);
-  padding:2.25rem;margin-bottom:2rem;transition:border-color .3s}
-section:hover{border-color:rgba(41,181,232,.25)}
-h2{margin:0 0 .3rem;font-size:1.65rem;font-weight:700;letter-spacing:-.01em}
-h2::after{content:'';display:block;width:48px;height:3px;border-radius:2px;background:var(--grad);margin-top:.6rem}
-h3{margin:1rem 0 .25rem;font-weight:600}
-.sub{color:var(--muted);margin-top:.5rem}
-.when{color:var(--accent);font-family:'JetBrains Mono',monospace;font-size:.85rem;margin:.5rem 0 .1rem}
-.meta{color:var(--muted);font-size:.9rem}
-.muted{color:var(--muted)}
+body {
+  margin: 0;
+  font-family: 'Inter',system-ui,sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
 
-/* cards */
-.cards{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:1.25rem}
-.card{border:1px solid var(--line);border-radius:var(--r);padding:1.3rem 1.4rem;background:var(--card-solid);transition:.3s}
-.card:hover{transform:translateY(-4px);border-color:rgba(41,181,232,.35);box-shadow:0 12px 32px rgba(0,0,0,.35)}
-.card h3{margin-top:0;font-size:1rem}
-.card p{color:var(--muted);font-size:.93rem;margin:.4rem 0 0}
+::selection {
+  background: rgba(41,181,232,.3);
+}
 
-/* chips */
-.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.6rem}
-.chips span{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:#a5c9e8;
-  background:rgba(41,181,232,.06);border:1px solid rgba(41,181,232,.18);border-radius:999px;padding:.28rem .75rem;transition:.2s}
-.chips span:hover{background:rgba(41,181,232,.15);color:#fff}
+.wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
 
-/* flow */
-.flow{list-style:none;padding:0;margin:1.5rem 0 0;counter-reset:f}
-.flow li{display:flex;flex-wrap:wrap;gap:.3rem 1rem;padding:.85rem 0;border-bottom:1px dashed var(--line)}
-.flow li:last-child{border-bottom:none}
-.flow li b{min-width:130px;color:var(--accent)}
-.flow li span{color:var(--muted)}
+/* ================= HERO ================= */
 
-/* experience */
-.proj{border-left:3px solid transparent;border-image:linear-gradient(#29b5e8,#8b5cf6) 1;
-  padding:0 0 0 1.4rem;margin:2rem 0}
-.proj ul{margin:.6rem 0;padding-left:1.2rem}
-.proj li{color:var(--muted);margin-bottom:.55rem}
-.proj li::marker{color:var(--accent)}
-.result{background:rgba(52,211,153,.06);border:1px solid rgba(52,211,153,.25);border-radius:12px;
-  padding:.8rem 1rem;color:#a7f3d0;font-size:.95rem}
+header.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 6.5rem 0 4.5rem;
+  background:
+    radial-gradient(ellipse 80% 60% at 70% -10%,rgba(41,181,232,.15),transparent),
+    radial-gradient(ellipse 60% 50% at 10% 20%,rgba(139,92,246,.1),transparent),
+    var(--bg);
+}
 
-/* education / contact */
-.edu p{margin:.5rem 0;color:var(--muted)}
-.edu strong{color:var(--ink)}
-.contact .actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.25rem}
-.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.35rem;border-radius:12px;
-  text-decoration:none;font-weight:600;font-size:.95rem;transition:.25s}
-.btn.primary{background:var(--grad);color:#fff;box-shadow:0 8px 24px rgba(41,181,232,.25)}
-.btn.primary:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(41,181,232,.4)}
-.btn.ghost{border:1px solid var(--line);color:var(--ink)}
-.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: .5;
+  pointer-events: none;
+  animation: drift 12s ease-in-out infinite alternate;
+}
 
-/* footer */
-footer{padding:2rem 0 2.5rem;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
-footer a{color:var(--muted);text-decoration:none}
-footer a:hover{color:var(--accent)}
+.orb1 {
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle,#29b5e8,transparent 70%);
+  top: -160px;
+  right: -100px;
+}
 
-/* reveal animation */
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
-.reveal.visible{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.orb{animation:none}}
+.orb2 {
+  width: 340px;
+  height: 340px;
+  background: radial-gradient(circle,#8b5cf6,transparent 70%);
+  bottom: -140px;
+  left: -120px;
+  animation-delay: -6s;
+}
+
+@keyframes drift {
+  from {
+    transform: translate(0,0) scale(1);
+  }
+  to {
+    transform: translate(40px,30px) scale(1.08);
+  }
+}
+
+.hero .wrap {
+  position: relative;
+  z-index: 2;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  font-size: .82rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: #7dd3fc;
+  background: rgba(41,181,232,.08);
+  border: 1px solid rgba(41,181,232,.25);
+  border-radius: 999px;
+  padding: .4rem 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.badge .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #34d399;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%,100% {
+    box-shadow: 0 0 0 0 rgba(52,211,153,.5);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(52,211,153,0);
+  }
+}
+
+.hero h1 {
+  margin: 0 0 .5rem;
+  font-size: clamp(2.4rem,6vw,3.6rem);
+  font-weight: 800;
+  letter-spacing: -.02em;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero .role {
+  font-family: 'JetBrains Mono',monospace;
+  font-size: 1rem;
+  color: var(--accent);
+  margin: .25rem 0 1.25rem;
+}
+
+.hero p.summary {
+  max-width: 68ch;
+  color: var(--muted);
+  font-size: 1.08rem;
+}
+
+.hero .contactline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-top: 1.75rem;
+}
+
+.hero .contactline span {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  font-size: .92rem;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: .55rem 1rem;
+  transition: .25s;
+}
+
+.hero .contactline span:hover {
+  border-color: rgba(41,181,232,.4);
+  background: rgba(41,181,232,.06);
+}
+
+.hero a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+/* ================= NAVIGATION ================= */
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(10,14,26,.75);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+
+nav .wrap {
+  display: flex;
+  gap: 1.75rem;
+  overflow-x: auto;
+  padding: .9rem 1.25rem;
+}
+
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: .9rem;
+  white-space: nowrap;
+  transition: .2s;
+}
+
+nav a:hover {
+  color: var(--accent);
+}
+
+/* ================= SECTIONS ================= */
+
+main {
+  padding: 3rem 0;
+}
+
+section {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 2.25rem;
+  margin-bottom: 2rem;
+  scroll-margin-top: 80px;
+  transition: border-color .3s;
+}
+
+section:hover {
+  border-color: rgba(41,181,232,.25);
+}
+
+h2 {
+  margin: 0 0 .3rem;
+  font-size: 1.65rem;
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+
+h2::after {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--grad);
+  margin-top: .6rem;
+}
+
+h3 {
+  margin: 1rem 0 .25rem;
+  font-weight: 600;
+}
+
+.sub {
+  color: var(--muted);
+  margin-top: .5rem;
+}
+
+.when {
+  color: var(--accent);
+  font-family: 'JetBrains Mono',monospace;
+  font-size: .85rem;
+  margin: .5rem 0 .1rem;
+}
+
+.meta {
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* ================= CARDS ================= */
+
+.cards {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+  margin-top: 1.25rem;
+}
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 1.3rem 1.4rem;
+  background: var(--card-solid);
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(41,181,232,.35);
+  box-shadow: 0 12px 32px rgba(0,0,0,.35);
+}
+
+.card h3 {
+  margin-top: 0;
+  font-size: 1rem;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: .93rem;
+  margin: .4rem 0 0;
+}
+
+/* ================= SKILL CHIPS ================= */
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin-top: .6rem;
+}
+
+.chips span {
+  font-family: 'JetBrains Mono',monospace;
+  font-size: .78rem;
+  color: #a5c9e8;
+  background: rgba(41,181,232,.06);
+  border: 1px solid rgba(41,181,232,.18);
+  border-radius: 999px;
+  padding: .28rem .75rem;
+  transition: .2s;
+}
+
+.chips span:hover {
+  background: rgba(41,181,232,.15);
+  color: #fff;
+}
+
+/* ================= DATA FLOW ================= */
+
+.flow {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0;
+}
+
+.flow li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem 1rem;
+  padding: .85rem 0;
+  border-bottom: 1px dashed var(--line);
+}
+
+.flow li:last-child {
+  border-bottom: none;
+}
+
+.flow li b {
+  min-width: 130px;
+  color: var(--accent);
+}
+
+.flow li span {
+  color: var(--muted);
+}
+
+/* ================= EXPERIENCE ================= */
+
+.proj {
+  border-left: 3px solid transparent;
+  border-image: linear-gradient(#29b5e8,#8b5cf6) 1;
+  padding: 0 0 0 1.4rem;
+  margin: 2rem 0;
+}
+
+.proj ul {
+  margin: .6rem 0;
+  padding-left: 1.2rem;
+}
+
+.proj li {
+  color: var(--muted);
+  margin-bottom: .55rem;
+}
+
+.proj li::marker {
+  color: var(--accent);
+}
+
+.result {
+  background: rgba(52,211,153,.06);
+  border: 1px solid rgba(52,211,153,.25);
+  border-radius: 12px;
+  padding: .8rem 1rem;
+  color: #a7f3d0;
+  font-size: .95rem;
+}
+
+/* ================= EDUCATION ================= */
+
+.edu p {
+  margin: .5rem 0;
+  color: var(--muted);
+}
+
+.edu strong {
+  color: var(--ink);
+}
+
+/* ================= CONTACT ================= */
+
+.contact .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .8rem;
+  margin-top: 1.25rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .75rem 1.35rem;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: .95rem;
+  transition: .25s;
+  overflow-wrap: anywhere;
+}
+
+.btn.primary {
+  background: var(--grad);
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(41,181,232,.25);
+}
+
+.btn.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(41,181,232,.4);
+}
+
+.btn.ghost {
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.btn.ghost:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ================= FOOTER ================= */
+
+footer {
+  padding: 2rem 0 2.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+footer a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+footer a:hover {
+  color: var(--accent);
+}
+
+/* ================= ANIMATIONS ================= */
+
+.reveal {
+  opacity: 1;
+  transform: none;
+}
+
+.js .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .7s ease,transform .7s ease;
+}
+
+.js .reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 600px) {
+  header.hero {
+    padding: 4rem 0 3rem;
+  }
+
+  section {
+    padding: 1.4rem;
+  }
+
+  .cards {
+    grid-template-columns: minmax(0,1fr);
+  }
+
+  .hero .contactline span {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .badge {
+    font-size: .7rem;
+  }
+
+  .proj {
+    padding-left: 1rem;
+  }
+
+  nav .wrap {
+    gap: 1.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .orb,
+  .badge .dot {
+    animation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
 </style>
 </head>
+
 <body>
 
+<!-- ================= HERO ================= -->
+
 <header class="hero">
-  <div class="orb orb1"></div><div class="orb orb2"></div>
+
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+
   <div class="wrap">
-    <span class="badge"><span class="dot"></span>OPEN TO SNOWFLAKE &amp; DATA ENGINEERING ROLES</span>
+
+    <span class="badge">
+      <span class="dot"></span>
+      OPEN TO SNOWFLAKE &amp; DATA ENGINEERING ROLES
+    </span>
+
     <h1>Kalyan Reddy Poladi</h1>
-    <p class="role">Snowflake Developer · ETL Developer · Data Engineer</p>
-    <p class="summary">Data professional with 6+ years across Data Analysis, Data Integration, Data Migration and Data Engineering — including 3.5 years hands-on with Snowflake, DBT, SQL and Informatica. I build automated ingestion and reporting-ready data marts that power BI dashboards and business decisions.</p>
+
+    <p class="role">
+      Snowflake Developer · ETL Developer · Data Engineer
+    </p>
+
+    <p class="summary">
+      Snowflake Developer and Data Engineer with
+      <strong>3.5 years of relevant hands-on experience</strong>
+      in Data Engineering, Data Integration and Data Warehousing.
+      I work with Snowflake, dbt, SQL, Informatica and AWS
+      to build automated ingestion pipelines and reporting-ready
+      data marts that support business decisions.
+    </p>
 
     <div class="contactline">
-      <span>📞 <a href="tel:+918801616021">+91 88016 16021</a></span>
-      <span>✉️ <a href="mailto:kalyanreddypoladi021@gmail.com">kalyanreddypoladi021@gmail.com</a></span>
-      <span>🔗 <a href="https://linkedin.com/in/kalyanreddypoladi" target="_blank" rel="noopener">LinkedIn</a></span>
+
+      <span>
+        📞 <a href="tel:+918801616021">+91 88016 16021</a>
+      </span>
+
+      <span>
+        ✉️ <a href="mailto:kalyanreddypoladi021@gmail.com">
+          kalyanreddypoladi021@gmail.com
+        </a>
+      </span>
+
+      <span>
+        🔗 <a href="https://linkedin.com/in/kalyanreddypoladi"
+          target="_blank" rel="noopener noreferrer">
+          LinkedIn
+        </a>
+      </span>
+
     </div>
+
   </div>
+
 </header>
+
+<!-- ================= NAVIGATION ================= -->
 
 <nav>
   <div class="wrap">
     <a href="#what-i-do">What I do</a>
     <a href="#experience">Experience</a>
-    <a href="#projects">Projects</a>
     <a href="#skills">Skills</a>
     <a href="#education">Education</a>
     <a href="#contact">Contact</a>
@@ -147,269 +618,582 @@ footer a:hover{color:var(--accent)}
 
 <main>
 <div class="wrap">
-  <section id="what-i-do" class="reveal">
-    <h2>What I do</h2>
-    <p class="sub">From raw source data to reporting-ready marts.</p>
-    <div class="cards">
-      <div class="card"><h3>Automated ingestion</h3><p>Snowpipe, COPY and internal stages load Teradata, SAP HANA, BigQuery, Informatica and file data into Snowflake.</p></div>
-      <div class="card"><h3>Transformation &amp; modelling</h3><p>DBT models — incremental and full loads, macros, seeds — with dimensional models, star schemas and SCD Type 1 &amp; 2.</p></div>
-      <div class="card"><h3>Reliable operations</h3><p>Multi-cluster warehouses, cloning, Time Travel recovery (up to 56 days), data sharing with testers and UAT customers.</p></div>
-      <div class="card"><h3>Decision support</h3><p>DBT reporting views and Power BI dashboards built on Snowflake, with tested releases and SLA-bound incident fixes.</p></div>
-    </div>
-    <ol class="flow">
-      <li><b>Sources</b><span>Teradata, SAP HANA, Informatica, BigQuery, S3 and Azure Blob (CSV, JSON)</span></li>
-      <li><b>Snowflake</b><span>Snowpipe, COPY, stages, warehouses, cloning, Time Travel</span></li>
-      <li><b>DBT</b><span>Models, incremental models, macros, seeds, SQL tests</span></li>
-      <li><b>Reporting</b><span>Decision-support datasets, Power BI dashboards</span></li>
-    </ol>
-  </section>
 
-  <section id="experience" class="reveal">
-    <h2>Experience</h2>
-    <p class="when">JUL 2023 – PRESENT</p>
-    <h3>Course5i</h3>
-    <p class="muted">Delivered two enterprise engagements — Cisco and Arrow Electronics — across Snowflake, DBT and Informatica environments.</p>
+<!-- ================= WHAT I DO ================= -->
 
+<section id="what-i-do" class="reveal">
 
-    <article class="proj">
-      <h3>Cisco: DATA-D&amp;A-FDS Program</h3>
-      <p class="meta">Role: Snowflake Developer · Environment: Snowflake and DBT</p>
-      <p class="muted">An enterprise data warehouse that loads data from various source systems and technologies — Teradata, HANA, Informatica, Snowflake, BigQuery. The system loads the data, transforms and cleans it, and sends the processed data to downstream systems.</p>
-      <ul>
-        <li>Created change requests — enhancements, structural changes and scheduling changes propagated from different source systems into Snowflake.</li>
-        <li>Supported go-lives and releases, deploying changes in Snowflake.</li>
-        <li>Handled service requests — worked closely with users for incident resolution within SLA, providing short-term and long-term fixes with root cause analysis.</li>
-        <li>Developed and maintained DBT models, including incremental and full load models and macros, and conducted testing using SQL.</li>
-        <li>Analysed Snowflake queries to optimise performance and enhance efficiency.</li>
-        <li>Loaded data into Snowflake tables from internal stages and from the local machine.</li>
-        <li>Created data sharing out of Snowflake with the testing team.</li>
-        <li>Involved in unit testing and integration testing, and prepared unit test documents.</li>
-        <li>Developed DB reporting to support decision-making processes.</li>
-        <li>Used DBT models for data transformation and modelling, including creation and maintenance of models and SQL testing.</li>
-      </ul>
-      <p class="result"><b>Result:</b> a warehouse downstream systems can rely on, with changes released through tested deployments and incidents resolved within SLA.</p>
-    </article>
-
-        <article class="proj">
-      <h3>Arrow Electronics (US)</h3>
-      <p class="meta">Role: ETL Developer / Production Support · Environment: Informatica, SQL, Snowflake, AWS, Windows and Unix</p>
-      <p class="muted">Arrow's broad portfolio spans the technology landscape, helping customers design, source, build and launch products worldwide.</p>
-      <ul>
-        <li>Part of the development life-cycle, with extensive involvement in definition and design meetings, functional and technical walkthroughs.</li>
-        <li>Implemented ETL loads from heterogeneous sources into SQL Server and Oracle target databases, including Facts and Dimensions (Slowly Changing Dimensions Type 1 and Type 2).</li>
-        <li>Created and managed source-to-target mapping documents for all Fact and Dimension tables.</li>
-        <li>Created Informatica jobs to copy files between servers and used Informatica FTP components; followed and enhanced programming and naming standards.</li>
-        <li>Extensively worked with Lookup, Joiner, Expression, Router, Filter, Sorter, Sequence Generator and Normalizer transformations — created and worked with 100+ components used in production jobs.</li>
-        <li>Used Snowpipe for continuous data load, and COPY for bulk loads from AWS S3 and Azure Blob.</li>
-        <li>Worked with Snowflake Time Travel, cloning and data sharing — cloned production data for code modifications and testing, and shared sample data with customers for UAT.</li>
-        <li>Time travelled 56 days back to recover missed data.</li>
-        <li>Worked with both Maximized and Auto-scale multi-cluster warehouse functionality, and used temporary and transient tables across different datasets.</li>
-      </ul>
-      <p class="result"><b>Status:</b> recently rolled off the Arrow engagement after successful delivery — using the transition period to upskill in Snowflake and DBT, and available to join a new project within 15 days.</p>
-    </article>
-           <p class="when" style="margin-top:2rem">JUL 2021 – NOV 2022</p>
-<h3>ASAP Data Solutions — Hatfield, UK</h3>
-<p class="meta">Role: Junior Data Analyst</p>
-<ul style="margin:.6rem 0;padding-left:1.2rem">
-  <li>Built Tableau and Power BI reporting that replaced a manual reporting cycle consuming entire days.</li>
-  <li>Wrote and optimised the SQL underneath the dashboards — diagnosed and fixed slow queries at the data layer.</li>
-</ul>
-
-<p class="when" style="margin-top:2rem">FEB 2019 – MAY 2020</p>
-<h3>Accumed Software Solutions — Hyderabad, India</h3>
-<p class="meta">Role: Junior Data Analyst</p>
-<ul style="margin:.6rem 0;padding-left:1.2rem">
-  <li>Built inventory and operations reporting that replaced manual spreadsheet work for the business.</li>
-  <li>Automated data loads with shell scripts and worked with long-running T-SQL processes.</li>
-</ul>
-
-  </section>
-  <!-- ================= ENGINEERING PROJECTS ================= -->
-
-<section id="projects" class="reveal">
-
-  <h2>Engineering Projects</h2>
+  <h2>What I do</h2>
 
   <p class="sub">
-    Independent projects demonstrating practical
-    engineering and system design.
+    From raw source data to reporting-ready data marts.
   </p>
+
+  <div class="cards">
+
+    <div class="card">
+      <h3>Automated Ingestion</h3>
+      <p>
+        Snowpipe, COPY and internal stages for loading
+        enterprise source data and files into Snowflake.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Transformation &amp; Modelling</h3>
+      <p>
+        dbt incremental and full-load models, macros,
+        seeds, dimensional models, Star Schema
+        and SCD Type 1 and Type 2.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Reliable Data Operations</h3>
+      <p>
+        Multi-cluster warehouses, Zero-Copy Cloning,
+        Time Travel recovery, data sharing and UAT support.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Decision Support</h3>
+      <p>
+        dbt reporting views and Power BI dashboards
+        built on Snowflake, with tested releases
+        and SLA-bound incident resolution.
+      </p>
+    </div>
+
+  </div>
+
+  <ol class="flow">
+
+    <li>
+      <b>Sources</b>
+      <span>
+        Teradata, SAP HANA, Informatica, BigQuery,
+        AWS S3 and Azure Blob (CSV, JSON)
+      </span>
+    </li>
+
+    <li>
+      <b>Snowflake</b>
+      <span>
+        Snowpipe, COPY, stages, warehouses,
+        cloning and Time Travel
+      </span>
+    </li>
+
+    <li>
+      <b>dbt</b>
+      <span>
+        Models, incremental models, macros,
+        seeds and SQL tests
+      </span>
+    </li>
+
+    <li>
+      <b>Reporting</b>
+      <span>
+        Reporting-ready datasets and Power BI dashboards
+      </span>
+    </li>
+
+  </ol>
+
+</section>
+
+<!-- ================= EXPERIENCE ================= -->
+
+<section id="experience" class="reveal">
+
+  <h2>Professional Experience</h2>
+
+  <p class="when">JUL 2023 – PRESENT</p>
+
+  <h3>Course5i</h3>
+
+  <p class="muted">
+    Delivered two enterprise engagements — Cisco
+    and Arrow Electronics — across Snowflake,
+    dbt and Informatica environments.
+  </p>
+
+  <!-- CISCO -->
 
   <article class="proj">
 
-    <p class="when">
-      INDEPENDENT ENGINEERING PROJECT
-    </p>
-
-    <h3>Amruta Dhaanya</h3>
+    <h3>Cisco: DATA-D&amp;A-FDS Program</h3>
 
     <p class="meta">
-      Digital Commerce &amp; Data Engineering Platform
+      Role: Snowflake Developer · Environment: Snowflake and dbt
     </p>
 
     <p class="muted">
-      Designed and developed an operational digital
-      commerce platform connecting Android and web
-      applications with API-driven data processing,
-      inventory management, structured data modelling
-      and automated order approval workflows.
+      An enterprise data warehouse integrating data
+      from multiple source systems, including Teradata,
+      SAP HANA, Informatica, Snowflake and BigQuery.
+      The platform transforms, cleanses and delivers
+      processed data to downstream systems.
     </p>
-
-    <div class="chips">
-      <span>Kotlin</span>
-      <span>Jetpack Compose</span>
-      <span>HTML5</span>
-      <span>CSS3</span>
-      <span>JavaScript</span>
-      <span>Google Apps Script</span>
-      <span>Google Sheets</span>
-      <span>REST-style APIs</span>
-      <span>JSON</span>
-      <span>GitHub</span>
-    </div>
-
-    <h3 style="margin-top:1.5rem">
-      Engineering Highlights
-    </h3>
 
     <ul>
 
       <li>
-        Designed end-to-end data flows connecting
-        customer-facing applications with backend
-        operational data processing.
+        Created change requests for enhancements,
+        structural modifications and scheduling changes
+        propagated from source systems into Snowflake.
       </li>
 
       <li>
-        Developed API-driven workflows for customer
-        requests, product availability, inventory
-        validation and order processing.
+        Supported application go-lives, production releases
+        and deployment of Snowflake changes.
       </li>
 
       <li>
-        Designed structured operational data models
-        for products, inventory, baskets, customer
-        requests and orders.
+        Handled service requests and incident resolution
+        within SLA, including root cause analysis
+        and short-term and long-term fixes.
       </li>
 
       <li>
-        Implemented idempotency mechanisms to prevent
-        duplicate request submissions and repeated
-        order processing.
+        Developed and maintained dbt models,
+        incremental and full-load models, macros
+        and SQL-based testing.
       </li>
 
       <li>
-        Automated inventory deductions and order
-        generation following staff approval, with
-        processing logs and recovery states.
+        Analysed Snowflake queries to optimise
+        performance and processing efficiency.
       </li>
 
       <li>
-        Implemented server-side data validation,
-        pricing calculations and business rule
-        enforcement.
+        Loaded data into Snowflake tables from
+        internal stages and local files.
       </li>
 
       <li>
-        Developed a hybrid Android application using
-        Kotlin and Jetpack Compose, integrated with
-        shared backend services.
+        Implemented Snowflake data sharing
+        with testing teams.
       </li>
 
       <li>
-        Documented system architecture, data flow
-        diagrams, entity relationship diagrams,
-        high-level design, low-level design and
-        API contracts.
+        Participated in unit testing, integration
+        testing and preparation of test documentation.
+      </li>
+
+      <li>
+        Developed reporting views to support
+        business decision-making.
+      </li>
+
+      <li>
+        Utilised dbt models and jobs for data
+        transformation, modelling and validation.
       </li>
 
     </ul>
 
     <p class="result">
-      <b>Outcome:</b> An operational commerce platform
-      connecting customer requests, inventory validation,
-      order approval and fulfilment through integrated
-      applications and automated data workflows.
+      <b>Outcome:</b>
+      Reliable enterprise data warehouse operations,
+      tested production deployments and SLA-driven
+      incident resolution.
     </p>
 
-    <div style="display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.5rem">
+  </article>
 
-      <a class="btn primary"
-         href="https://github.com/Kalyanpoladi/amruta-dhaanya-platform"
-         target="_blank"
-         rel="noopener noreferrer">
-        View GitHub Case Study
-      </a>
+  <!-- ARROW ELECTRONICS -->
 
-      <a class="btn ghost"
-         href="https://www.amrutadhaanya.com/"
-         target="_blank"
-         rel="noopener noreferrer">
-        Live Website
-      </a>
+  <article class="proj">
 
-      <a class="btn ghost"
-         href="https://github.com/Kalyanpoladi/amruta-dhaanya-platform/tree/main/architecture"
-         target="_blank"
-         rel="noopener noreferrer">
-        Architecture
-      </a>
+    <h3>Arrow Electronics (US)</h3>
 
-    </div>
+    <p class="meta">
+      Role: ETL Developer / Production Support
+      · Environment: Informatica, SQL, Snowflake,
+      AWS, Windows and Unix
+    </p>
+
+    <p class="muted">
+      Enterprise data integration and data warehousing
+      engagement supporting operational and analytical
+      business requirements.
+    </p>
+
+    <ul>
+
+      <li>
+        Participated in the software development
+        lifecycle, design meetings, functional
+        and technical walkthroughs.
+      </li>
+
+      <li>
+        Implemented ETL pipelines from heterogeneous
+        source systems into SQL Server and Oracle,
+        including Fact and Dimension tables.
+      </li>
+
+      <li>
+        Implemented Slowly Changing Dimensions
+        Type 1 and Type 2.
+      </li>
+
+      <li>
+        Created and maintained source-to-target
+        mapping documents for Fact and Dimension tables.
+      </li>
+
+      <li>
+        Developed Informatica jobs for file transfers
+        and worked with Informatica FTP components.
+      </li>
+
+      <li>
+        Worked with Lookup, Joiner, Expression,
+        Router, Filter, Sorter, Sequence Generator
+        and Normalizer transformations.
+      </li>
+
+      <li>
+        Created and worked with over 100 components
+        used in production jobs.
+      </li>
+
+      <li>
+        Used Snowpipe for continuous data loading
+        and COPY for bulk data ingestion from
+        AWS S3 and Azure Blob.
+      </li>
+
+      <li>
+        Worked with Snowflake Time Travel,
+        Zero-Copy Cloning and Data Sharing.
+      </li>
+
+      <li>
+        Cloned production data for code modifications,
+        testing and UAT activities.
+      </li>
+
+      <li>
+        Used Time Travel to recover missing data
+        from 56 days earlier.
+      </li>
+
+      <li>
+        Worked with Maximized and Auto-scale
+        multi-cluster warehouses, temporary tables
+        and transient tables.
+      </li>
+
+    </ul>
+
+    <p class="result">
+      <b>Outcome:</b>
+      Supported enterprise ETL operations, data
+      integration, production support and data recovery.
+    </p>
+
+  </article>
+
+  <!-- PREVIOUS EXPERIENCE -->
+
+  <article class="proj">
+
+    <p class="when">JUL 2021 – NOV 2022</p>
+
+    <h3>ASAP Data Solutions — Hatfield, UK</h3>
+
+    <p class="meta">Role: Junior Data Analyst</p>
+
+    <ul>
+
+      <li>
+        Built Tableau and Power BI reporting
+        that replaced manual reporting processes.
+      </li>
+
+      <li>
+        Developed and optimised SQL queries
+        supporting analytical dashboards.
+      </li>
+
+      <li>
+        Diagnosed and resolved slow-running
+        queries at the data layer.
+      </li>
+
+    </ul>
+
+  </article>
+
+  <article class="proj">
+
+    <p class="when">FEB 2019 – MAY 2020</p>
+
+    <h3>Accumed Software Solutions — Hyderabad, India</h3>
+
+    <p class="meta">Role: Junior Data Analyst</p>
+
+    <ul>
+
+      <li>
+        Developed inventory and operational reports
+        to replace manual spreadsheet processes.
+      </li>
+
+      <li>
+        Automated data loads using shell scripts.
+      </li>
+
+      <li>
+        Worked with long-running T-SQL processes.
+      </li>
+
+    </ul>
 
   </article>
 
 </section>
 
-<!-- ================= END ENGINEERING PROJECTS ================= -->
+<!-- ================= TECHNICAL SKILLS ================= -->
 
 <section id="skills" class="reveal">
-    <h2>Technical skills</h2>
-    <p class="sub">What I work with day to day.</p>
-    <div class="cards">
-      <div class="card"><h3>Cloud platform</h3><div class="chips"><span>AWS S3</span><span>AWS Lambda</span><span>Azure Blob</span></div></div>
-      <div class="card"><h3>Cloud data warehouse</h3><div class="chips"><span>Virtual warehouses</span><span>Multi-cluster warehouses</span><span>Stages</span><span>COPY</span><span>Snowpipe</span><span>Time Travel</span><span>Cloning</span><span>Data sharing</span><span>Query tuning</span></div></div>
-      <div class="card"><h3>ETL tools</h3><div class="chips"><span>DBT — models, incremental models, macros, seeds, tests</span><span>Informatica</span></div></div>
-      <div class="card"><h3>Data modelling</h3><div class="chips"><span>Dimensional modelling</span><span>Star schema</span><span>Snowflake schema</span><span>SCD Type 1 &amp; 2</span><span>OLAP</span></div></div>
-      <div class="card"><h3>Databases</h3><div class="chips"><span>Snowflake</span><span>SQL Server</span><span>Oracle</span></div></div>
-      <div class="card"><h3>Languages</h3><div class="chips"><span>SQL</span><span>Unix shell</span><span>Python</span></div></div>
-      <div class="card"><h3>Operating systems</h3><div class="chips"><span>Windows</span><span>Unix</span></div></div>
-      <div class="card"><h3>Supporting tools</h3><div class="chips"><span>Toad</span><span>Putty</span><span>WinSCP</span><span>Jira</span><span>Git</span></div></div>
-      <div class="card"><h3>BI tools</h3><div class="chips"><span>Power BI (basic knowledge)</span></div></div>
-    </div>
-  </section>
 
-  <section id="education" class="edu reveal">
-    <h2>Education</h2>
-    <p><strong>MSc in Data Science</strong>, Cardiff Metropolitan University, UK (2023)</p>
-    <p><strong>B.Tech in Computer Science</strong>, SR University, India (2019)</p>
-  </section>
+  <h2>Technical Skills</h2>
 
-  <section id="contact" class="contact reveal">
-    <h2>Let's talk</h2>
-    <p class="muted">I'm open to Snowflake, DBT and data engineering roles. Email or phone is the quickest way to reach me.</p>
-    <div class="actions">
-      <a class="btn primary" href="mailto:kalyanreddypoladi021@gmail.com">kalyanreddypoladi021@gmail.com</a>
-      <a class="btn ghost" href="tel:+918801616021">Call +91 8801616021</a>
-      <a class="btn ghost" href="assets/KALYANREDDY_POLADI_RESUME.pdf" download>Download resume</a>
-      <a class="btn ghost" href="https://linkedin.com/in/kalyanreddypoladi" target="_blank" rel="noopener">LinkedIn</a>
+  <p class="sub">
+    Technologies and tools supporting enterprise
+    Data Engineering and Data Warehousing.
+  </p>
+
+  <div class="cards">
+
+    <div class="card">
+      <h3>Cloud Data Warehouse</h3>
+      <div class="chips">
+        <span>Snowflake</span>
+        <span>Virtual Warehouses</span>
+        <span>Multi-cluster Warehouses</span>
+        <span>Stages</span>
+        <span>COPY</span>
+        <span>Snowpipe</span>
+        <span>Time Travel</span>
+        <span>Zero-Copy Cloning</span>
+        <span>Data Sharing</span>
+        <span>Query Tuning</span>
+      </div>
     </div>
-  </section>
+
+    <div class="card">
+      <h3>ETL / ELT Tools</h3>
+      <div class="chips">
+        <span>dbt</span>
+        <span>Informatica</span>
+        <span>Incremental Models</span>
+        <span>Macros</span>
+        <span>Seeds</span>
+        <span>Data Tests</span>
+        <span>Materializations</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Data Modelling</h3>
+      <div class="chips">
+        <span>Dimensional Modelling</span>
+        <span>Star Schema</span>
+        <span>Snowflake Schema</span>
+        <span>Fact Tables</span>
+        <span>Dimension Tables</span>
+        <span>SCD Type 1</span>
+        <span>SCD Type 2</span>
+        <span>OLAP</span>
+        <span>Data Marts</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Cloud Platforms</h3>
+      <div class="chips">
+        <span>AWS S3</span>
+        <span>AWS Lambda</span>
+        <span>Azure Blob</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Databases</h3>
+      <div class="chips">
+        <span>Snowflake</span>
+        <span>SQL Server</span>
+        <span>Oracle</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Programming Languages</h3>
+      <div class="chips">
+        <span>SQL</span>
+        <span>Unix Shell</span>
+        <span>Python</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Operating Systems</h3>
+      <div class="chips">
+        <span>Windows</span>
+        <span>Unix</span>
+        <span>Linux</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Supporting Tools</h3>
+      <div class="chips">
+        <span>Git</span>
+        <span>Jira</span>
+        <span>Toad</span>
+        <span>PuTTY</span>
+        <span>WinSCP</span>
+        <span>SQL Developer</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Business Intelligence</h3>
+      <div class="chips">
+        <span>Power BI (Basic)</span>
+        <span>Tableau</span>
+        <span>Reporting</span>
+        <span>Data Analytics</span>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ================= EDUCATION ================= -->
+
+<section id="education" class="edu reveal">
+
+  <h2>Education</h2>
+
+  <p>
+    <strong>MSc in Data Science</strong><br>
+    Cardiff Metropolitan University, United Kingdom — 2023
+  </p>
+
+  <p>
+    <strong>B.Tech in Computer Science</strong><br>
+    SR University, India — 2019
+  </p>
+
+</section>
+
+<!-- ================= CONTACT ================= -->
+
+<section id="contact" class="contact reveal">
+
+  <h2>Let's Talk</h2>
+
+  <p class="muted">
+    I'm open to Snowflake Developer, Data Engineer
+    and ETL/ELT Developer opportunities.
+    Feel free to connect with me to discuss
+    relevant professional opportunities.
+  </p>
+
+  <div class="actions">
+
+    <a class="btn primary"
+       href="mailto:kalyanreddypoladi021@gmail.com">
+      Email Me
+    </a>
+
+    <a class="btn ghost"
+       href="tel:+918801616021">
+      Call +91 88016 16021
+    </a>
+
+    <a class="btn ghost"
+       href="assets/KALYANREDDY_POLADI_RESUME.pdf"
+       download>
+      Download Resume
+    </a>
+
+    <a class="btn ghost"
+       href="https://linkedin.com/in/kalyanreddypoladi"
+       target="_blank"
+       rel="noopener noreferrer">
+      LinkedIn
+    </a>
+
+  </div>
+
+</section>
 
 </div>
 </main>
 
+<!-- ================= FOOTER ================= -->
+
 <footer>
-  <div class="wrap" style="display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap">
+
+  <div class="wrap"
+       style="display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap">
+
     <span>© 2026 Kalyan Reddy Poladi</span>
+
     <a href="#">↑ Back to top</a>
+
   </div>
+
 </footer>
 
+<!-- ================= SCROLL ANIMATION ================= -->
+
 <script>
-const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+if ('IntersectionObserver' in window) {
+
+  document.documentElement.classList.add('js');
+
+  const obs = new IntersectionObserver(
+    entries => {
+
+      entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+          entry.target.classList.add('visible');
+
+          obs.unobserve(entry.target);
+
+        }
+
+      });
+
+    },
+    {
+      threshold: 0.12
+    }
+  );
+
+  document.querySelectorAll('.reveal').forEach(
+    element => obs.observe(element)
+  );
+
+}
+
 </script>
+
+<!-- ================= SEO STRUCTURED DATA ================= -->
 
 <script type="application/ld+json">
 {
@@ -417,7 +1201,7 @@ document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
   "@type": "Person",
   "name": "Kalyan Reddy Poladi",
   "jobTitle": "Snowflake Developer and Data Engineer",
-  "description": "Data professional with 6+ years of experience across data analysis, data integration, data migration and data engineering.",
+  "description": "Snowflake Developer and Data Engineer with 3.5 years of relevant hands-on experience in Data Engineering, Data Integration and Data Warehousing.",
   "email": "mailto:kalyanreddypoladi021@gmail.com",
   "telephone": "+918801616021",
   "url": "https://poladikalyanreddy.netlify.app/",
@@ -431,13 +1215,13 @@ document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
     "SQL",
     "Informatica",
     "Data Engineering",
+    "Data Warehousing",
     "Data Modelling",
     "ETL",
     "ELT",
     "AWS",
-    "API Integration",
-    "Workflow Automation",
-    "System Design"
+    "Dimensional Modelling",
+    "Query Optimization"
   ]
 }
 </script>
